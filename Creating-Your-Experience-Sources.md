@@ -1,4 +1,4 @@
-## Creating the Experience Source File
+# Creating the Experience Source File
 
 You want to create another directory called `xp_sources` inside `poscardsmods`. Then add your JSON file inside `xp_sources`. Suppose your skill has the key `yourpack:yourskill`. 
 
