@@ -143,3 +143,101 @@ Skills can also have custom recipes as their reward. Skill recipes have 1 or 2 i
 
 ## Item Requisites (optional)
 
+Poscard's Skills allows users to lock items behind certain skill levels, meaning that players cannot use that item if they aren't some level in some skill. Built-in skills do not use this feature, but custom skills can use it. Item requisites also accept item tags. 2 Examples of item requisites are shown below.
+
+
+    {
+       ...
+
+      "locked_items": [
+        {
+          "at": 30,
+          "item": "minecraft:diamond_sword"
+        },
+        {
+          "at": 35,
+          "tag": "minecraft:shovels"
+        }
+      ]
+    }
+
+Players have to have _yourskill_ level 30 to use a diamond sword and _yourskill_ level 35 to use shovels. Keep in mind that the key for item requisites is `locked_items` and `at` takes only 1 integer as an argument.
+
+## Putting It Together
+
+Now that we added everything to our skill, it is time to put it together. Our skill file should look like this.
+
+    {
+      "icon": "minecraft:wooden_hoe",
+      "background": "minecraft:block/deepslate_bricks",
+      "attribute": "generic.attack_damage",
+      "amount": "0.1",
+      "rewards": [
+        {
+          "at": [25],
+          "itemStack":
+          {
+            "item": "minecraft:diamond",
+            "count": 1
+          }
+        },
+        {
+          "from": 30,
+          "to": 50,
+          "itemStack":
+          {
+            "item": "minecraft:firework_rocket",
+            "count": 2
+            "nbt": {
+              "Fireworks": {
+                "Flight": 3
+              }
+            }
+          }
+        },
+        {
+          "at": [5, 11, 19],
+          "xp": 100
+        }
+      ],
+      "recipes": [
+        {
+          "at": 22,
+          "input1": {
+            "item": "minecraft:diamond",
+            "count": 1
+          },
+          "input2": {
+            "item": "minecraft:emerald",
+            "count": 3
+          },
+          "output": {
+            "item": "poscardsskills:brilliant_shard",
+            "count": 1
+          }
+        },
+        {
+          "at": 33,
+          "input1": {
+            "item": "poscardsskills:jasper_bricks",
+            "count": 1
+          },
+          "output": {
+            "item": "poscardsskills:jasper_brick_stairs",
+            "count": 1
+          }
+        }
+      ],
+      "locked_items": [
+        {
+          "at": 30,
+          "item": "minecraft:diamond_sword"
+        },
+        {
+          "at": 35,
+          "tag": "minecraft:shovels"
+        }
+      ] 
+    }
+
+Well done! Now you have your own skill.
