@@ -47,6 +47,26 @@ This type accepts both blocks and tags. Although not recommended, you can pass i
       "xp": 3
     }
 
+**State Properties**
+
+Some blocks in Minecraft have properties such as direction or age. Properties can be defined in break block experience sources so that the player only gains xp if the property conditions are met. 2 examples of defining properties are shown below.
+
+    {
+      "type": "poscardsskills:break_block",
+      "block": "minecraft:carrots",
+      "properties": "[age=7]",
+      "xp": 15
+    }
+***
+    {
+      "type": "poscardsskills:break_block",
+      "block": "minecraft:cocoa",
+      "properties": "![age=0]",
+      "xp": 18
+    }
+
+The format is the same with `/setblock` and `/fill` commands. You can also add `!` at the beginning to invert the condition.
+
 ### Brew Potion
 
 Gain xp by brewing potions using the brewing stand. This type includes all potions so adding just one to your skill is enough. An example is shown below.
