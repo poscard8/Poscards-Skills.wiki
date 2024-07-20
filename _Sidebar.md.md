@@ -7,4 +7,5 @@
 * [Additional Rewards](Additional-Rewards)
 * [Adding Experience Source Types](Adding-Experience-Source-Types)
 
-### [Example Files](Example-Files)
+### Example Files
+* [Example Skill and Experience Sources](Example-Files)
